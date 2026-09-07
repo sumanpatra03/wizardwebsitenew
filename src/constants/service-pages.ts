@@ -476,7 +476,7 @@ const MOBILE_APP: ServicePage = {
     "At Wizard Communications, we create high-performance mobile applications that help businesses engage customers, improve operations, and accelerate growth.",
     "From startups to enterprises, we develop secure, scalable, and user-friendly mobile apps tailored to your business goals. Whether you need an Android app, iOS app, or cross-platform solution, our team delivers modern applications with seamless performance and exceptional user experience.",
   ],
-  image: "/services/hero/mobile-app-development.webp",
+  image: "/services/hero/mobile-app-development.jpg",
   imagePrompt:
     "Cinematic close-up of a hand holding a smartphone at blue hour, the screen casting cyan light up across the fingers, softly blurred interface panels floating above the device with no legible text, a tablet and a second handset out of focus behind, deep charcoal background, volumetric haze, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: Smartphone,

@@ -40,6 +40,12 @@ export type Service = {
   imagePrompt: string;
   /** Explicit card image path under `public/`. Overrides the `findPublicImage` slug lookup. */
   image?: string;
+  /**
+   * `object-position` for a frame whose subject is off-centre. These
+   * cards are portrait; a photograph whose subject sits high in the
+   * frame loses it to a centred crop.
+   */
+  imagePosition?: string;
   /** Capability bullets revealed on card expansion. */
   capabilities: readonly string[];
 };

@@ -52,23 +52,51 @@ export default function ServicesPage() {
           it runs once on entry, so it does not fight the hover transitions. */}
       <Section>
         <Container>
+          {/* A swipe rail below 560px, a grid above it.
+
+              Nine cards end to end in a single column is a very long scroll
+              past the same shape nine times, and the card is tall. At 82vw
+              the next one stays part-visible, which is what tells a reader
+              the row moves sideways without needing arrows or dots.
+
+              Every rail property has to be unwound explicitly at the
+              breakpoint: `grid-cols` on a flex container does nothing. */}
           <Stagger
             stagger={0.07}
             className={cn(
-              "grid grid-cols-1 gap-4",
-              "min-[560px]:grid-cols-2 min-[900px]:grid-cols-3",
+              // Rail. Bleeds to the viewport edges and puts the gutter back
+              // as padding, so the first card lines up with the heading above
+              // while the rail itself runs the full width.
+              "no-scrollbar -mx-gutter px-gutter flex snap-x snap-mandatory",
+              // Wider on the rail than in the grid: an ink card against a
+              // near-black page has no edge of its own, so the gap is the
+              // only thing saying where one card stops and the next starts.
+              "gap-6 overflow-x-auto pb-2 min-[560px]:gap-4",
+              // Grid from 560px up.
+              "min-[560px]:mx-0 min-[560px]:grid min-[560px]:grid-cols-2",
+              "min-[560px]:overflow-visible min-[560px]:px-0 min-[560px]:pb-0",
+              "min-[900px]:grid-cols-3",
             )}
           >
             {SERVICE_PAGES.map((service, index) => (
-              <StaggerItem key={service.slug}>
+              <StaggerItem
+                key={service.slug}
+                className={cn(
+                  "w-[82vw] max-w-sm shrink-0 snap-center",
+                  "min-[560px]:w-auto min-[560px]:max-w-none",
+                  "min-[560px]:shrink min-[560px]:snap-align-none",
+                )}
+              >
                 <ServiceIndexCard
                   href={`/services/${service.slug}`}
                   index={index}
                   title={service.label}
                   tagline={service.summary}
+                  body={service.lead}
                   tags={service.highlights}
                   image={service.image}
                   imagePosition={service.imagePosition}
+                  sizes="(min-width: 900px) 33vw, (min-width: 560px) 50vw, 92vw"
                 />
               </StaggerItem>
             ))}

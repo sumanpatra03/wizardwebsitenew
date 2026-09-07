@@ -1,17 +1,19 @@
 import {
   BrainCircuit,
   Code2,
+  GraduationCap,
   LifeBuoy,
   Megaphone,
   PenTool,
   ShieldCheck,
+  Smartphone,
   UsersRound,
 } from "lucide-react";
 
 import type { Service } from "@/types/content";
 
 /**
- * The seven services listed on wizardcomm.net, with their original
+ * The nine services listed on wizardcomm.net, with their original
  * one-line descriptors preserved verbatim. Capability bullets are drawn from
  * the technology stack and specialisations published on the same site.
  */
@@ -46,6 +48,22 @@ export const SERVICES: readonly Service[] = [
       "Cloud-native SaaS platforms",
       "Legacy modernisation",
       "API and systems integration",
+    ],
+  },
+  {
+    slug: "mobile-app-development",
+    title: "Mobile App Development",
+    description: "Native and cross-platform apps that ship",
+    category: "Mobile",
+    image: "/services/hero/mobile-app-development.jpg",
+    imagePrompt:
+      "Cinematic close-up of a hand holding a smartphone at blue hour, the screen casting cyan light up across the fingers, softly blurred interface panels floating above the device with no legible text, a tablet and a second handset out of focus behind, deep charcoal background, volumetric haze, shallow depth of field, photorealistic, 4:3, no text, no logos",
+    icon: Smartphone,
+    capabilities: [
+      "Android and iOS development",
+      "Cross-platform applications",
+      "Enterprise mobility",
+      "E-commerce and on-demand apps",
     ],
   },
    {
@@ -87,6 +105,9 @@ export const SERVICES: readonly Service[] = [
     description: "AI solutions to optimize operations",
     category: "Intelligence",
     image: "/services/AI.jpg",
+    // 2549x3000 — the only portrait frame in the set. Both faces sit
+    // in the top third; centred, the crop beheads them.
+    imagePosition: "50% 6%",
     imagePrompt:
       "Cinematic macro shot of a glowing neural network sculpture, translucent nodes and filaments suspended in darkness, cyan and teal internal illumination, volumetric haze, shallow depth of field, photorealistic render, 4:3, no text, no logos",
     icon: BrainCircuit,
@@ -95,6 +116,22 @@ export const SERVICES: readonly Service[] = [
       "OpenAI and LLM integration",
       "Business intelligence and analytics",
       "Intelligent chatbots and automation",
+    ],
+  },
+  {
+    slug: "e-learning-solutions",
+    title: "E-Learning Solutions",
+    description: "Courseware, LMS and localisation that lands",
+    category: "Learning",
+    image: "/services/hero/e-learning-solutions.png",
+    imagePrompt:
+      "Cinematic shot of a modern learning studio at blue hour, a recording desk with a lit screen showing softly blurred course modules and no legible text, headphones and a tablet beside it, cyan and teal glow against deep charcoal, volumetric haze, shallow depth of field, photorealistic, 4:3, no text, no logos",
+    icon: GraduationCap,
+    capabilities: [
+      "Custom courseware development",
+      "Open-source LMS configuration",
+      "Translation and localisation",
+      "Mobile learning",
     ],
   },
  

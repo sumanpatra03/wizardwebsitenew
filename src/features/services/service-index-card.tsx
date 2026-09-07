@@ -1,195 +1,375 @@
+"use client";
+
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 import { cn } from "@/lib/utils";
 
 /**
- * Services index card — blur-and-reveal on hover.
+ * Services card — the photograph swipes off to reveal the card beneath.
  *
- * At rest the card is its photograph, with the number, title and tagline
- * legible over a bottom gradient. On hover the photograph blurs behind a
- * near-black scrim and a panel of capability tags rises from the bottom
- * edge. The header never moves: it belongs to the idle layer, which sits
- * above the scrim and stays put throughout, so the eye keeps its place while
- * everything behind it changes.
+ * Two interaction models, because a pointer and a finger cannot share one.
  *
- * Enter and leave are deliberately asymmetric — 280/300ms ease-out in,
- * 180/200ms ease-in out. Reveals that leave as slowly as they arrive feel
- * like the card is reluctant to let go when the pointer sweeps across a grid
- * of nine. The base classes carry the leave timing and the `group-hover`
- * classes the enter timing, which is how CSS resolves it: the rules in force
- * during a transition are the ones on the state being moved *to*.
+ * From 560px up the whole card is a link and the reveal is CSS hover: the
+ * photograph fills the frame, and on hover it slides clear to expose a solid
+ * face — ink or white, alternating down the grid — carrying the paragraph,
+ * the capability pills and the CTA.
+ *
+ * Below that the card is not a link at all. A tap opens it, a second tap
+ * closes it, and only the Explore control navigates. Hover does not exist on
+ * a touch screen, and a card that is both the toggle and the link means every
+ * attempt to read one navigates away from it instead.
+ *
+ * Two layouts, one column. Header, photograph and reveal are siblings in a
+ * flex column: on small screens the photograph is a flow item that takes
+ * whatever is left under the header, and on wide ones it leaves the flow to
+ * cover the whole frame while the reveal takes the slack instead. Pinning the
+ * photograph to a fixed fraction of the height was the alternative, and it
+ * leaves a band of bare card between the tagline and the image whose size
+ * depends on how many lines the title happened to wrap to.
  */
 
-/** Scrim and page ground. */
+/** Card ground on the ink face, and the type colour on the white one. */
 const INK = "#06021C";
-/** The number above each title. */
+/** Kicker colour. Holds against both faces and against the photograph. */
 const ACCENT = "#8b8bf5";
-/** Tagline grey. */
-const BODY = "#cfcfd8";
+
+/** The swipe out — long, decelerating, so the photograph settles. */
+const SWIPE_OUT = [
+  "group-hover/card:duration-[560ms]",
+  "group-hover/card:ease-[cubic-bezier(0.22,1,0.36,1)]",
+  "group-data-[open=true]/card:duration-[560ms]",
+  "group-data-[open=true]/card:ease-[cubic-bezier(0.22,1,0.36,1)]",
+];
+/** And back. `ease-in` at a shorter duration is what makes it read as brisk. */
+const SWIPE_BACK = "duration-[380ms] ease-in";
 
 type ServiceIndexCardProps = {
   href: string;
-  /** Position in the grid; rendered as a zero-padded catalogue number. */
+  /**
+   * Position in the grid. Sets the catalogue number when no `eyebrow` is
+   * given, and on every card decides which face is underneath and which way
+   * the photograph leaves.
+   */
   index: number;
+  /**
+   * Kicker above the title, in place of the catalogue number.
+   *
+   * The two occupy the same slot and are set identically. The services index
+   * has no category in its data and numbers its nine; the home page has
+   * carried a discipline label on these cards all along, and that label is
+   * content, so it is what shows there.
+   */
+  eyebrow?: string;
   title: string;
-  /** One line under the title, always visible. */
+  /** Two lines under the title, always visible. */
   tagline: string;
-  /** Three capability pills, revealed on hover. */
+  /**
+   * The paragraph that fills the middle of the revealed card.
+   *
+   * Optional, but a card without one is mostly empty once the photograph has
+   * gone: the header sits at the top, the pills at the foot, and the space
+   * between them is the largest thing on the card.
+   */
+  body?: string;
+  /** Capability pills, uncovered by the swipe. */
   tags: readonly string[];
-  image: string;
+  /**
+   * Optional: a card with no photograph falls back to the face beneath,
+   * which is why that face is a designed one rather than a flat fill.
+   */
+  image?: string;
   /** `object-position` for a frame whose subject is off-centre. */
   imagePosition?: string;
+  /**
+   * Column widths this card renders into, for the image optimiser.
+   *
+   * The default describes the four-column grid the home page runs. A caller
+   * on a different grid has to say so: left at 25vw in a three-column layout,
+   * Next requests a file a third narrower than the slot and the browser
+   * upscales it.
+   */
+  sizes?: string;
 };
 
 export function ServiceIndexCard({
   href,
   index,
+  eyebrow,
   title,
   tagline,
+  body,
   tags,
   image,
   imagePosition,
+  sizes = "(min-width: 1200px) 25vw, (min-width: 900px) 33vw, (min-width: 560px) 50vw, 92vw",
 }: ServiceIndexCardProps) {
+  // Even cards keep the ink face and send the photograph left; odd cards take
+  // the white face and send it right.
+  const dark = index % 2 === 0;
+
+  // Small screens only. Above 560px the toggle is not rendered, so this stays
+  // false and the card is driven entirely by hover.
+  const [open, setOpen] = useState(false);
+
   return (
-    <Link
-      href={href}
+    <article
+      data-open={open}
       className={cn(
-        "group/card relative isolate block aspect-[37/47] overflow-hidden",
+        "group/card relative isolate block overflow-hidden",
+        // The frame the design is drawn to — with a floor under it, because
+        // in a four-column grid the ratio alone yields a card too short for
+        // a two-line title, a two-line tagline and four pills at once.
+        "aspect-[37/47] min-h-[25rem]",
         // Square corners, per the brief.
         "rounded-none",
-        // Sits under the photograph, so a card whose image is still loading
-        // — or missing entirely — reads as designed rather than as a hole.
-        "bg-[linear-gradient(160deg,#181441_0%,#06021C_100%)]",
-        "focus-visible:outline-2 focus-visible:outline-offset-2",
-        "focus-visible:outline-ring",
       )}
+      style={{ backgroundColor: dark ? INK : "#ffffff" }}
     >
-      <Image
-        src={image}
-        // Decorative: the title over it already names the service.
-        alt=""
-        fill
-        style={imagePosition ? { objectPosition: imagePosition } : undefined}
-        sizes="(min-width: 900px) 33vw, (min-width: 560px) 50vw, 92vw"
-        className={cn(
-          "object-cover",
-          // A blur samples past the element's edge, so an unscaled image
-          // feathers to transparent along all four sides and the card's
-          // corners go pale. The 6% overscale keeps opaque pixels under the
-          // whole frame; at 16px of blur it is not visible as a zoom.
-          "transition-[filter,transform] duration-200 ease-in delay-[80ms]",
-          "group-hover/card:scale-[1.06] group-hover/card:blur-[16px]",
-          "group-focus-within/card:scale-[1.06]",
-          "group-focus-within/card:blur-[16px]",
-          "group-hover/card:delay-0 group-hover/card:duration-[280ms]",
-          "group-hover/card:ease-out",
-          "motion-reduce:transition-none",
-        )}
-      />
+      {/* The column. Inert as a whole, so a tap or click reaches the control
+          underneath — only the Explore link takes one back. */}
+      <span className="pointer-events-none absolute inset-0 flex flex-col">
+        {/* Header. Sits on the solid face on small screens and over the
+            photograph on wide ones, which is why its colour differs. */}
+        <span className="relative z-20 block p-6 pb-4">
+          <span
+            className="block text-[13px] font-bold uppercase tracking-[0.08em]"
+            style={{ color: ACCENT }}
+          >
+            {eyebrow ?? String(index + 1).padStart(2, "0")}
+          </span>
 
-      {/* Always on, and darkening both ends rather than just the foot.
-          The header is pinned to the top of the card, so a gradient that
-          only rises from the bottom leaves the number, title and tagline
-          sitting on bare photograph — and these nine range from a near-black
-          circuit board to a white-walled office and a bright screenshot, so
-          on roughly half of them white type on the raw frame is unreadable.
-          The two ramps meet around the middle, which is the one part of the
-          image nothing is set over. */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 block"
-        style={{
-          backgroundImage: [
-            `linear-gradient(to bottom, rgb(6 2 28 / 0.92) 0%, rgb(6 2 28 / 0.6) 22%, transparent 52%)`,
-            `linear-gradient(to top, rgb(6 2 28 / 0.9) 0%, transparent 45%)`,
-          ].join(", "),
-        }}
-      />
+          {/* On the white face the type is dark on small screens, where it
+              sits on that face from the start, and white on wide ones, where
+              it starts over the photograph and flips as the frame clears. */}
+          <span
+            className={cn(
+              "mt-2 line-clamp-2 block text-[22px] font-bold leading-[1.25]",
+              "transition-colors delay-150 duration-200",
+              dark
+                ? "text-white"
+                : [
+                    "text-[#06021C]",
+                    "min-[560px]:text-white",
+                    "min-[560px]:group-hover/card:text-[#06021C]",
+                    "min-[560px]:group-focus-within/card:text-[#06021C]",
+                  ],
+              "motion-reduce:transition-none",
+            )}
+          >
+            {title}
+          </span>
 
-      {/* The hover scrim, paired with the blur on the same curve. */}
-      <span
-        aria-hidden="true"
-        className={cn(
-          "absolute inset-0 block opacity-0",
-          "transition-opacity duration-200 ease-in delay-[80ms]",
-          "group-hover/card:opacity-[0.82]",
-          "group-focus-within/card:opacity-[0.82]",
-          "group-hover/card:delay-0 group-hover/card:duration-[280ms]",
-          "group-hover/card:ease-out",
-          "motion-reduce:transition-none",
-        )}
-        style={{ backgroundColor: INK }}
-      />
+          {/* Wraps rather than truncating. At four columns every one of these
+              summaries is wider than the card, so a single clamped line ends
+              in an ellipsis on all of them and the card says nothing. */}
+          <span
+            className={cn(
+              "mt-2 line-clamp-2 block text-[15px] leading-[1.45]",
+              "transition-colors delay-150 duration-200",
+              dark
+                ? "text-[#cfcfd8]"
+                : [
+                    "text-[#4a4a58]",
+                    "min-[560px]:text-[#cfcfd8]",
+                    "min-[560px]:group-hover/card:text-[#4a4a58]",
+                    "min-[560px]:group-focus-within/card:text-[#4a4a58]",
+                  ],
+              "motion-reduce:transition-none",
+            )}
+          >
+            {tagline}
+          </span>
+        </span>
 
-      {/* Idle layer. Above the scrim, and never animated — the one thing on
-          the card that is identical in both states. */}
-      <span className="absolute inset-x-0 top-0 block p-6">
+        {/* Everything below the header.
+
+            On small screens this is a bounded box: it takes the rest of the
+            column, and both the photograph and the reveal fill it exactly.
+            That boundary is the point — a reveal panel anchored to the foot
+            of the card instead grows upward as its paragraph gets longer,
+            and on the longer services it climbs straight through the title.
+
+            From 560px up it stops being a box at all (`static`), which lets
+            the photograph inside resolve against the card and cover the whole
+            frame, and lets the reveal take the column's slack as flow. */}
         <span
-          className="block text-[13px] font-bold tracking-[0.08em]"
-          style={{ color: ACCENT }}
+          className={cn(
+            "relative z-0 block min-h-0 flex-1 overflow-hidden",
+            "min-[560px]:static min-[560px]:flex min-[560px]:flex-col",
+            "min-[560px]:overflow-visible",
+          )}
         >
-          {String(index + 1).padStart(2, "0")}
-        </span>
-
-        <span className="mt-2 line-clamp-2 block text-[21px] font-bold leading-[1.25] text-white">
-          {title}
-        </span>
-
-        <span
-          className="mt-2 block truncate text-[14px] leading-[1.45]"
-          style={{ color: BODY }}
-        >
-          {tagline}
-        </span>
-      </span>
-
-      {/* The reveal. Starts ~100ms behind the scrim on the way in so the
-          card has already darkened before the panel arrives, and leads on
-          the way out so it is gone before the photograph sharpens. */}
-      <span
-        className={cn(
-          "absolute inset-x-0 bottom-0 block translate-y-[10px] p-6 opacity-0",
-          "transition-all duration-[180ms] ease-in",
-          "group-hover/card:translate-y-0 group-hover/card:opacity-100",
-          "group-focus-within/card:translate-y-0",
-          "group-focus-within/card:opacity-100",
-          "group-hover/card:delay-100 group-hover/card:duration-300",
-          "group-hover/card:ease-out",
-          // Touch has no hover state, so the tags would be unreachable on a
-          // phone. Shown at rest there instead — over the bottom gradient,
-          // which is always on, so they stay legible without the scrim.
-          "[@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100",
-          "motion-reduce:transition-none",
-        )}
-      >
-        <span className="flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className={cn(
-                "rounded-full border border-white/35 px-3 py-1.5",
-                "text-[12px] font-bold leading-none text-white",
-              )}
-            >
-              {tag}
-            </span>
-          ))}
-        </span>
-
-        <span className="group/cta mt-5 flex items-center gap-1 text-[14px] font-bold text-white">
-          Explore service
-          <ChevronRight
+          <span
             aria-hidden="true"
             className={cn(
-              "size-4 transition-transform duration-200 ease-out",
-              "group-hover/cta:translate-x-[3px]",
-              "motion-reduce:translate-none",
+              "absolute inset-0 z-0 block transition-transform",
+              SWIPE_BACK,
+              ...SWIPE_OUT,
+              dark
+                ? [
+                    "group-hover/card:-translate-x-full",
+                    "group-focus-within/card:-translate-x-full",
+                    "group-data-[open=true]/card:-translate-x-full",
+                  ]
+                : [
+                    "group-hover/card:translate-x-full",
+                    "group-focus-within/card:translate-x-full",
+                    "group-data-[open=true]/card:translate-x-full",
+                  ],
+              "motion-reduce:transition-none",
             )}
-          />
+          >
+            {image ? (
+              <Image
+                src={image}
+                // Decorative: the title beside it already names the service.
+                alt=""
+                fill
+                style={
+                  imagePosition ? { objectPosition: imagePosition } : undefined
+                }
+                sizes={sizes}
+                className="object-cover"
+              />
+            ) : (
+              <span className="absolute inset-0 block bg-[linear-gradient(160deg,#181441_0%,#06021C_100%)]" />
+            )}
+
+            {/* Only needed where the header sits over the photograph, which
+                is the wide layout. Darkens both ends rather than just the
+                foot: the two ramps meet around the middle, the one part of
+                the image nothing is set over. */}
+            <span
+              className="absolute inset-0 hidden min-[560px]:block"
+              style={{
+                backgroundImage: [
+                  "linear-gradient(to bottom, rgb(6 2 28 / 0.92) 0%, rgb(6 2 28 / 0.6) 22%, transparent 52%)",
+                  "linear-gradient(to top, rgb(6 2 28 / 0.9) 0%, transparent 45%)",
+                ].join(", "),
+              }}
+            />
+          </span>
+
+          {/* The reveal. Fills this region exactly on small screens, so it
+              can never reach the header; takes the column's slack on wide
+              ones, where the region is no longer a box. */}
+          <span
+            className={cn(
+              "absolute inset-0 z-20 flex translate-y-[10px] flex-col",
+              "px-6 pb-6 pt-5 opacity-0",
+              "min-[560px]:relative min-[560px]:inset-auto min-[560px]:flex-1",
+              "transition-all duration-[180ms] ease-in",
+              "group-hover/card:translate-y-0 group-hover/card:opacity-100",
+              "group-focus-within/card:translate-y-0",
+              "group-focus-within/card:opacity-100",
+              "group-data-[open=true]/card:translate-y-0",
+              "group-data-[open=true]/card:opacity-100",
+              "group-hover/card:delay-200 group-hover/card:duration-300",
+              "group-hover/card:ease-out",
+              "group-data-[open=true]/card:delay-200",
+              "group-data-[open=true]/card:duration-300",
+              "group-data-[open=true]/card:ease-out",
+              "motion-reduce:transition-none",
+            )}
+          >
+            {/* Takes whatever height is left over and clips rather than pushing
+                the pills off the foot of a short card. `min-h-0` is what lets a
+                flex child shrink below its content at all. */}
+            <span className="min-h-0 flex-1 overflow-hidden">
+              <span
+                className={cn(
+                  "line-clamp-6 block text-[14px] leading-[1.55]",
+                  dark ? "text-[#cfcfd8]" : "text-[#4a4a58]",
+                )}
+              >
+                {body}
+              </span>
+            </span>
+
+            <span className="flex flex-wrap gap-1.5 pt-6">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className={cn(
+                    "rounded-full border px-3 py-1.5",
+                    "text-[14px] font-semibold leading-tight",
+                    dark
+                      ? "border-white/35 text-white"
+                      : "border-[#06021C]/25 text-[#06021C]",
+                  )}
+                >
+                  {tag}
+                </span>
+              ))}
+            </span>
+
+            {/* The one live thing inside an otherwise inert layer. On a phone it
+                is the only way out of the card; under a pointer it duplicates
+                the stretched link, which costs nothing. */}
+            <Link
+              href={href}
+              className={cn(
+                "group/cta mt-4 flex w-fit items-center gap-1",
+                "text-[15px] font-bold",
+                dark ? "text-white" : "text-[#06021C]",
+                // Live only once the panel it sits in is actually showing. At
+                // rest the panel is transparent but still laid out, and a link
+                // at `opacity-0` is as clickable as any other — on a phone that
+                // is a tap landing on nothing visible and navigating away.
+                "pointer-events-none",
+                "group-hover/card:pointer-events-auto",
+                "group-focus-within/card:pointer-events-auto",
+                "group-data-[open=true]/card:pointer-events-auto",
+                "focus-visible:outline-2 focus-visible:outline-offset-2",
+                "focus-visible:outline-ring",
+              )}
+            >
+              Explore service
+              <ChevronRight
+                aria-hidden="true"
+                className={cn(
+                  "size-4 transition-transform duration-200 ease-out",
+                  "group-hover/cta:translate-x-[3px]",
+                  "motion-reduce:translate-none",
+                )}
+              />
+            </Link>
+          </span>
         </span>
       </span>
-    </Link>
+
+      {/* Wide screens: the whole card navigates, and hovering it is what
+          opens the reveal. */}
+      <Link
+        href={href}
+        className={cn(
+          "absolute inset-0 z-10 hidden min-[560px]:block",
+          "focus-visible:outline-2 focus-visible:-outline-offset-2",
+          "focus-visible:outline-ring",
+        )}
+      >
+        <span className="sr-only">{title}</span>
+      </Link>
+
+      {/* Small screens: the whole card is a toggle instead. Navigation is the
+          Explore control's job alone. */}
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((wasOpen) => !wasOpen)}
+        className={cn(
+          "absolute inset-0 z-10 min-[560px]:hidden",
+          "focus-visible:outline-2 focus-visible:-outline-offset-2",
+          "focus-visible:outline-ring",
+        )}
+      >
+        <span className="sr-only">
+          {open ? `Hide details for ${title}` : `Show details for ${title}`}
+        </span>
+      </button>
+    </article>
   );
 }
