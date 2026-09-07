@@ -211,6 +211,11 @@ export default async function ServiceDetailPage({
           // The larger of the two hero columns from `lg`, near-full width
           // below it.
           sizes="(min-width: 1024px) 54vw, 92vw"
+          style={
+            page.imageFit !== "contain" && page.imagePosition
+              ? { objectPosition: page.imagePosition }
+              : undefined
+          }
           className={
             page.imageFit === "contain" ? "object-contain p-6" : "object-cover"
           }

@@ -21,7 +21,7 @@ export const SERVICES: readonly Service[] = [
     title: "UX/UI",
     description: "Creating seamless, intuitive user experiences",
     category: "Experience Design",
-    image: "/services/uiux.jpg",
+    image: "/services/uiux2.jpg",
     imagePrompt:
       "Cinematic close-up of a designer desk at blue hour, translucent wireframe panels floating above a drawing tablet, stylus in hand, cyan key light against deep charcoal, volumetric haze, shallow depth of field, photorealistic, 4:3, no text, no logos",
     icon: PenTool,

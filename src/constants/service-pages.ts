@@ -78,6 +78,16 @@ export type ServicePage = {
    */
   imageFit?: "cover" | "contain";
   /**
+   * Focal point for a `cover` photograph, as a CSS `object-position`.
+   *
+   * The frames here are landscape — 16:10 on the index card, 16:9 on the
+   * hero — so a portrait photograph loses roughly half its height to the
+   * crop, and centring it cuts straight through the faces. Naming the point
+   * that has to survive keeps the subject in frame at both ratios without
+   * shipping a second, pre-cropped copy of the file.
+   */
+  imagePosition?: string;
+  /**
    * Brief for the hero photograph, kept in the data — not in a design doc —
    * so the artwork can be regenerated consistently, and so a replacement can
    * be checked against what the page actually claims. Same convention the
@@ -91,6 +101,19 @@ export type ServicePage = {
   icon: LucideIcon;
   /** One-liner for the index grid and the mega-menu. */
   summary: string;
+  /**
+   * Three capability chips for the index card.
+   *
+   * The card has to answer "what do I actually get" before anyone commits to
+   * opening the page — an index that only names its nine services is a menu,
+   * not a capability statement.
+   *
+   * Held separately rather than derived from `offerings`: those titles are
+   * authored for the detail page, where several are section headings rather
+   * than capabilities ("Why Choose Wizard for Cyber Security?"), and the long
+   * ones wrap the chip row onto three lines. Kept to two or three words.
+   */
+  highlights: readonly string[];
   metaDescription: string;
 
   /**
@@ -215,11 +238,12 @@ const CUSTOM_SOFTWARE: ServicePage = {
   tagline: "Build Smarter. Scale Faster. Lead the Future.",
   lead: "Our business is unique. Your software should be too. At Wizard Communications, we design, engineer, and deploy custom software solutions that solve complex business challenges, automate operations, accelerate growth, and create competitive advantage.",
   emphasis: "From Idea to Impact — We Build What Your Business Needs.",
-  image: "/services/hero/custom-software-development.webp",
+  image: "/services/software.jpg",
   imagePrompt:
     "Cinematic wide shot of a modern software engineering workspace at blue hour, a large wall display behind a standing desk showing softly blurred system architecture diagrams with no legible text, an engineer mid-thought tracing a connection between two nodes, cyan and teal screen glow against deep charcoal, volumetric haze, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: Code2,
   summary: "Custom software solutions for growth.",
+  highlights: ["Enterprise Apps", "SaaS Platforms", "API Integration"],
   metaDescription:
     "Custom software development that solves complex business challenges — enterprise applications, SaaS products, cloud solutions, workflow automation and system integration.",
 
@@ -457,6 +481,7 @@ const MOBILE_APP: ServicePage = {
     "Cinematic close-up of a hand holding a smartphone at blue hour, the screen casting cyan light up across the fingers, softly blurred interface panels floating above the device with no legible text, a tablet and a second handset out of focus behind, deep charcoal background, volumetric haze, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: Smartphone,
   summary: "Native and cross-platform apps that ship.",
+  highlights: ["iOS & Android", "Cross-Platform", "Enterprise Mobility"],
   metaDescription:
     "Mobile app development for Android, iOS and cross-platform — enterprise mobility, e-commerce and on-demand apps built secure, scalable and store-ready.",
 
@@ -696,11 +721,15 @@ const ARTIFICIAL_INTELLIGENCE: ServicePage = {
   body: [
     "From AI copilots and intelligent assistants to enterprise-grade AI applications, we design and deploy practical AI solutions that solve real business challenges and deliver measurable outcomes.",
   ],
-  image: "/services/hero/artificial-intelligence.webp",
+  image: "/services/AI.jpg",
+  // 2549x3000 — the only portrait frame in the set. Both faces sit in the
+  // top third; centred, the crop beheads them.
+  imagePosition: "50% 6%",
   imagePrompt:
     "Cinematic macro shot of a translucent neural sculpture suspended in darkness, fine filaments carrying pulses of cyan light between glowing nodes, a faint particle field drifting around it, one strand resolving into an orderly line at the edge of frame, volumetric haze, shallow depth of field, photorealistic render, 16:9, no text, no logos",
   icon: BrainCircuit,
   summary: "AI solutions to optimize operations.",
+  highlights: ["AI Strategy", "Generative AI", "LLM Engineering"],
   metaDescription:
     "Generative AI solutions — AI strategy and consulting, custom copilots and assistants, 4–8 week AI MVPs, and enterprise-grade LLM engineering.",
 
@@ -859,11 +888,12 @@ const SECURITY: ServicePage = {
   titleLines: ["Protect What Matters.", "Power Your Business", "with Confidence"],
   tagline: "Security is no longer optional — it's mission-critical.",
   lead: "In a world where cyber threats evolve every day, your business needs more than protection—it needs resilience. Wizard secures your systems, safeguards your data, and enables uninterrupted growth.",
-  image: "/services/hero/security.webp",
+  image: "/services/cyber.webp",
   imagePrompt:
     "Cinematic shot of a translucent geometric shield form suspended in a dark server aisle, refracting cyan light, rack status lights receding into haze behind it, a reflective floor doubling the glow, cool desaturated grade, volumetric haze, shallow depth of field, photorealistic render, 16:9, no text, no logos",
   icon: ShieldCheck,
   summary: "Protecting data with robust cybersecurity.",
+  highlights: ["Risk Assessment", "Penetration Testing", "Cloud Security"],
   metaDescription:
     "Cyber security services — security consultation, audits and risk assessment, 24/7 threat monitoring, penetration testing, cloud security, data protection and incident response.",
 
@@ -949,11 +979,12 @@ const DIGITAL_MARKETING: ServicePage = {
   titleLines: ["Grow your brand with smart,", "result-driven digital marketing"],
   tagline: "SEO, social, paid campaigns and content that earns its keep.",
   lead: "Wizard Communications helps businesses build a strong online presence through SEO, social media marketing, paid campaigns, content strategy, and performance-focused digital solutions. We create customized marketing plans that improve visibility, attract the right audience, and generate quality leads for your business.",
-  image: "/services/hero/digital-marketing.webp",
+  image: "/services/digital.jpg",
   imagePrompt:
     "Cinematic shot of an abstract ascending data landscape at dusk, glowing cyan ridges climbing through dark mist toward a distant horizon, faint concentric rings spreading outward across the surface like reach, soft rim light, volumetric haze, shallow depth of field, photorealistic render, 16:9, no text, no logos",
   icon: Megaphone,
   summary: "Boosting visibility and online engagement.",
+  highlights: ["SEO", "Paid Campaigns", "Social Media"],
   metaDescription:
     "Digital marketing services — technical, on-page, off-page and local SEO, Google Business Profile and Maps, plus Facebook and Instagram marketing.",
 
@@ -1078,11 +1109,12 @@ const ON_DEMAND_HIRING: ServicePage = {
   body: [
     "Sometimes your team needs extra support to meet deadlines or handle new projects. Hiring full-time employees is not always the best option. Staff augmentation lets you bring in skilled professionals when you need them, for as long as you need them.",
   ],
-  image: "/services/hero/on-demand-hiring.webp",
+  image: "/services/hiring.jpg",
   imagePrompt:
     "Cinematic wide shot of a modern collaborative studio at dusk, a small engineering team gathered around a lit table with two newcomers just joining them, laptops open and a whiteboard softly blurred behind, cyan accent light against warm charcoal, volumetric light shafts, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: UsersRound,
   summary: "Flexible talent for immediate needs.",
+  highlights: ["Dedicated Pods", "Staff Augmentation", "Managed Delivery"],
   metaDescription:
     "On demand hiring and resource augmentation — skilled developers, designers, QA and marketing specialists who join your team and start contributing from day one.",
 
@@ -1213,6 +1245,7 @@ const E_LEARNING: ServicePage = {
     "Cinematic shot of a modern learning studio at blue hour, a recording desk with a lit screen showing softly blurred course modules and no legible text, headphones and a tablet beside it, cyan and teal glow against deep charcoal, volumetric haze, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: GraduationCap,
   summary: "Courseware, LMS and localisation that lands.",
+  highlights: ["Courseware", "LMS Setup", "Localisation"],
   metaDescription:
     "Custom eLearning — courseware development, mobile learning, open-source LMS configuration, translation and localisation, and L&D consultancy.",
 
@@ -1377,11 +1410,12 @@ const UX_UI: ServicePage = {
     "At Wizard, every engagement begins by understanding the people behind the pixels. Only then do we begin designing.",
   ],
   emphasis: "Because assumptions create expensive products. Insights create extraordinary ones.",
-  image: "/services/uiux.jpg",
+  image: "/services/uiux2.jpg",
   imagePrompt:
     "Cinematic close-up of a designer desk at blue hour, translucent wireframe panels floating above a drawing tablet, stylus in hand, cyan key light against deep charcoal, volumetric haze, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: PenTool,
   summary: "Experience Intelligence™ and human-centred UI/UX design.",
+  highlights: ["UX Research", "Design Systems", "Usability Testing"],
   metaDescription:
     "Experience Intelligence™ — Every great experience begins long before design. We replace assumptions with evidence through behavioural research, Design Thinking 2.0, and human-centred UI/UX development.",
 
@@ -1428,7 +1462,7 @@ const UX_UI: ServicePage = {
       {
         title: "Human-Centred Design: Understand People First, Technology Second",
         body: "Technology changes every year. Human behaviour evolves much more slowly. That's why our philosophy remains remarkably simple: understand people first, technology second. Wizard follows globally recognised Human-Centred Design principles to ensure every digital product feels intuitive, inclusive and emotionally engaging. Because products shouldn't force people to adapt. Products should adapt to people. Every interaction is evaluated through the lens of emotion, trust, accessibility, context, human behaviour, cognitive load, mental models, decision architecture, motivation, and habit formation. When experiences respect human behaviour... people stop noticing the technology.",
-        image: "/services/uiux.jpg",
+        image: "/services/uiux2.jpg",
       },
       {
         title: "Behavioural Design: Understanding Why People Click",
@@ -1649,11 +1683,12 @@ const MAINTENANCE_SUPPORT: ServicePage = {
   body: [
     "From 24/7 monitoring and rapid incident response to planned enhancements and release management, our managed services team becomes an extension of yours — with the context to act fast and the discipline to act right.",
   ],
-  image: "/services/hero/hero_trust.webp",
+  image: "/services/support.jpg",
   imagePrompt:
     "Cinematic wide shot of a modern operations centre at night, a wall of softly glowing monitors showing abstract system dashboards with no legible text, two engineers in quiet conversation at a standing desk, cyan status lights against deep charcoal, volumetric haze, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: LifeBuoy,
   summary: "Ensuring seamless, secure system operations.",
+  highlights: ["24/7 Monitoring", "Incident Response", "Release Management"],
   metaDescription:
     "Application maintenance and managed support services — 24/7 monitoring, incident response, performance optimisation, CI/CD, release management and proactive issue resolution.",
 

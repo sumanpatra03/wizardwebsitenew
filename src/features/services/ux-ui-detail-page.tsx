@@ -250,7 +250,7 @@ export function UxUiDetailPage({
       />
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border shadow-card">
         <Image
-          src="/services/uiux.jpg"
+          src="/services/uiux2.jpg"
           alt="UX/UI Design and Experience Intelligence"
           fill
           priority
