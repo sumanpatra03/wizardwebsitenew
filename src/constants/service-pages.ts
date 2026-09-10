@@ -1109,7 +1109,7 @@ const ON_DEMAND_HIRING: ServicePage = {
   body: [
     "Sometimes your team needs extra support to meet deadlines or handle new projects. Hiring full-time employees is not always the best option. Staff augmentation lets you bring in skilled professionals when you need them, for as long as you need them.",
   ],
-  image: "/services/hiring.jpg",
+  image: "/services/hiring.png",
   imagePrompt:
     "Cinematic wide shot of a modern collaborative studio at dusk, a small engineering team gathered around a lit table with two newcomers just joining them, laptops open and a whiteboard softly blurred behind, cyan accent light against warm charcoal, volumetric light shafts, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: UsersRound,

@@ -28,10 +28,11 @@ const RADIUS = 28;
 /**
  * Where the transition runs, as a fraction of viewport height.
  *
- * Progress is 0 while the section's top is still this far down the viewport,
- * and 1 by the time it reaches the top — roughly the window Website A uses.
+ * Progress starts at 0 while the section top is below 20% of the viewport
+ * (meaning the image already covers 80% of the screen), and reaches 1
+ * by the time the section hits the top.
  */
-const TRAVEL = 0.55;
+const TRAVEL = 0.2;
 
 /** How hard the panel chases the scroll position. Lower is heavier. */
 const SMOOTHING = 0.16;

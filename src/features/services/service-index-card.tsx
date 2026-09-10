@@ -31,10 +31,8 @@ import { cn } from "@/lib/utils";
  * depends on how many lines the title happened to wrap to.
  */
 
-/** Card ground on the ink face, and the type colour on the white one. */
+/** Card ground on the ink face, and the type colour on the light one. */
 const INK = "#06021C";
-/** Kicker colour. Holds against both faces and against the photograph. */
-const ACCENT = "#8b8bf5";
 
 /** The swipe out — long, decelerating, so the photograph settles. */
 const SWIPE_OUT = [
@@ -125,8 +123,15 @@ export function ServiceIndexCard({
         "aspect-[37/47] min-h-[25rem]",
         // Square corners, per the brief.
         "rounded-none",
+        "transition-colors duration-300",
+        !dark && [
+          "bg-[#dadde1]",
+          "group-hover/card:bg-[#9ba3aa]",
+          "group-focus-within/card:bg-[#9ba3aa]",
+          "group-data-[open=true]/card:bg-[#9ba3aa]",
+        ],
       )}
-      style={{ backgroundColor: dark ? INK : "#ffffff" }}
+      style={dark ? { backgroundColor: INK } : undefined}
     >
       {/* The column. Inert as a whole, so a tap or click reaches the control
           underneath — only the Explore link takes one back. */}
@@ -135,8 +140,7 @@ export function ServiceIndexCard({
             photograph on wide ones, which is why its colour differs. */}
         <span className="relative z-20 block p-6 pb-4">
           <span
-            className="block text-[13px] font-bold uppercase tracking-[0.08em]"
-            style={{ color: ACCENT }}
+            className="text-accent block text-[13px] font-bold uppercase tracking-[0.08em]"
           >
             {eyebrow ?? String(index + 1).padStart(2, "0")}
           </span>

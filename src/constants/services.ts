@@ -158,7 +158,7 @@ export const SERVICES: readonly Service[] = [
     title: "On Demand Hiring",
     description: "Flexible talent for immediate needs",
     category: "Talent",
-    image: "/services/hiring.jpg",
+    image: "/services/hiring.png",
     imagePrompt:
       "Cinematic wide shot of a modern collaborative studio at dusk, a small engineering team silhouetted around a lit table, cyan accent light against warm charcoal, volumetric light shafts, shallow depth of field, photorealistic, 4:3, no text, no logos",
     icon: UsersRound,
