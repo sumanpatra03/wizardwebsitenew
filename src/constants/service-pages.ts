@@ -202,6 +202,8 @@ const TECH = {
   node: { name: "Node.js", logo: "/tech/nodejs.webp" },
   php: { name: "PHP", logo: "/tech/php.webp" },
   python: { name: "Python", logo: "/tech/python.webp" },
+  java: { name: "Java", logo: "/tech/java.webp" },
+  laravel: { name: "Laravel", logo: "/tech/laravel.webp" },
   reactNative: { name: "React Native", logo: "/tech/react-native.webp" },
   xamarin: { name: "Xamarin", logo: "/tech/xamarin.webp" },
   flutter: { name: "Flutter", logo: "/tech/flutter.webp" },
@@ -214,6 +216,7 @@ const TECH = {
   firebase: { name: "Firebase", logo: "/tech/firebase.webp" },
   restApi: { name: "REST API", logo: "/tech/rest-api.webp" },
   wordpress: { name: "WordPress", logo: "/tech/wordpress.webp" },
+  shopify: { name: "Shopify", logo: "/tech/shopify.webp" },
   mobile: { name: "Mobile", logo: "/tech/mobile.webp" },
   qa: { name: "QA & Testing", logo: "/tech/qa.webp" },
   uiux: { name: "UI/UX", logo: "/tech/ui-ux.webp" },
@@ -238,7 +241,7 @@ const CUSTOM_SOFTWARE: ServicePage = {
   tagline: "Build Smarter. Scale Faster. Lead the Future.",
   lead: "Our business is unique. Your software should be too. At Wizard Communications, we design, engineer, and deploy custom software solutions that solve complex business challenges, automate operations, accelerate growth, and create competitive advantage.",
   emphasis: "From Idea to Impact — We Build What Your Business Needs.",
-  image: "/services/software.jpg",
+  image: "/services/hero/custom-software-development-hero.webp",
   imagePrompt:
     "Cinematic wide shot of a modern software engineering workspace at blue hour, a large wall display behind a standing desk showing softly blurred system architecture diagrams with no legible text, an engineer mid-thought tracing a connection between two nodes, cyan and teal screen glow against deep charcoal, volumetric haze, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: Code2,
@@ -476,7 +479,7 @@ const MOBILE_APP: ServicePage = {
     "At Wizard Communications, we create high-performance mobile applications that help businesses engage customers, improve operations, and accelerate growth.",
     "From startups to enterprises, we develop secure, scalable, and user-friendly mobile apps tailored to your business goals. Whether you need an Android app, iOS app, or cross-platform solution, our team delivers modern applications with seamless performance and exceptional user experience.",
   ],
-  image: "/services/hero/mobile-app-development.jpg",
+  image: "/services/hero/mobile-app-development-hero.webp",
   imagePrompt:
     "Cinematic close-up of a hand holding a smartphone at blue hour, the screen casting cyan light up across the fingers, softly blurred interface panels floating above the device with no legible text, a tablet and a second handset out of focus behind, deep charcoal background, volumetric haze, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: Smartphone,
@@ -721,10 +724,9 @@ const ARTIFICIAL_INTELLIGENCE: ServicePage = {
   body: [
     "From AI copilots and intelligent assistants to enterprise-grade AI applications, we design and deploy practical AI solutions that solve real business challenges and deliver measurable outcomes.",
   ],
-  image: "/services/AI.jpg",
+  image: "/services/hero/artificial-intelligence-hero.webp",
   // 2549x3000 — the only portrait frame in the set. Both faces sit in the
   // top third; centred, the crop beheads them.
-  imagePosition: "50% 6%",
   imagePrompt:
     "Cinematic macro shot of a translucent neural sculpture suspended in darkness, fine filaments carrying pulses of cyan light between glowing nodes, a faint particle field drifting around it, one strand resolving into an orderly line at the edge of frame, volumetric haze, shallow depth of field, photorealistic render, 16:9, no text, no logos",
   icon: BrainCircuit,
@@ -888,7 +890,7 @@ const SECURITY: ServicePage = {
   titleLines: ["Protect What Matters.", "Power Your Business", "with Confidence"],
   tagline: "Security is no longer optional — it's mission-critical.",
   lead: "In a world where cyber threats evolve every day, your business needs more than protection—it needs resilience. Wizard secures your systems, safeguards your data, and enables uninterrupted growth.",
-  image: "/services/cyber.webp",
+  image: "/services/hero/security-hero.webp",
   imagePrompt:
     "Cinematic shot of a translucent geometric shield form suspended in a dark server aisle, refracting cyan light, rack status lights receding into haze behind it, a reflective floor doubling the glow, cool desaturated grade, volumetric haze, shallow depth of field, photorealistic render, 16:9, no text, no logos",
   icon: ShieldCheck,
@@ -979,7 +981,7 @@ const DIGITAL_MARKETING: ServicePage = {
   titleLines: ["Grow your brand with smart,", "result-driven digital marketing"],
   tagline: "SEO, social, paid campaigns and content that earns its keep.",
   lead: "Wizard Communications helps businesses build a strong online presence through SEO, social media marketing, paid campaigns, content strategy, and performance-focused digital solutions. We create customized marketing plans that improve visibility, attract the right audience, and generate quality leads for your business.",
-  image: "/services/digital.jpg",
+  image: "/services/hero/digital-marketing-hero.webp",
   imagePrompt:
     "Cinematic shot of an abstract ascending data landscape at dusk, glowing cyan ridges climbing through dark mist toward a distant horizon, faint concentric rings spreading outward across the surface like reach, soft rim light, volumetric haze, shallow depth of field, photorealistic render, 16:9, no text, no logos",
   icon: Megaphone,
@@ -1013,7 +1015,7 @@ const DIGITAL_MARKETING: ServicePage = {
       {
         title: "Technical SEO",
         body: "We improve the technical health of your website to ensure better crawling, indexing, speed, and security. Our technical SEO services include fixing broken links, optimizing website performance, improving mobile responsiveness, resolving indexing issues, and enhancing overall website functionality for better search engine rankings and user experience.",
-        image: "/services/hero/digital-marketing.webp",
+        image: "/services/hero/seo-technical.webp",
       },
       {
         title: "On-Page SEO",
@@ -1109,7 +1111,7 @@ const ON_DEMAND_HIRING: ServicePage = {
   body: [
     "Sometimes your team needs extra support to meet deadlines or handle new projects. Hiring full-time employees is not always the best option. Staff augmentation lets you bring in skilled professionals when you need them, for as long as you need them.",
   ],
-  image: "/services/hiring.png",
+  image: "/services/hero/on-demand-hiring-hero.webp",
   imagePrompt:
     "Cinematic wide shot of a modern collaborative studio at dusk, a small engineering team gathered around a lit table with two newcomers just joining them, laptops open and a whiteboard softly blurred behind, cyan accent light against warm charcoal, volumetric light shafts, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: UsersRound,
@@ -1151,8 +1153,40 @@ const ON_DEMAND_HIRING: ServicePage = {
     lead: "Bring in the specific discipline you are short of, for exactly as long as you need it.",
     groups: [
       {
-        label: "Build",
-        chips: [TECH.mobile, TECH.dotnet, TECH.python, TECH.wordpress],
+        label: "Frontend",
+        chips: [TECH.react, TECH.angular, TECH.vue, TECH.html5],
+      },
+      {
+        label: "Backend",
+        chips: [
+          TECH.dotnet,
+          TECH.java,
+          TECH.node,
+          TECH.php,
+          TECH.laravel,
+          TECH.python,
+          TECH.restApi,
+        ],
+      },
+      {
+        label: "Mobile",
+        chips: [TECH.reactNative, TECH.flutter, TECH.xamarin],
+      },
+      {
+        label: "Database & Cloud",
+        chips: [
+          TECH.mysql,
+          TECH.postgres,
+          TECH.sqlServer,
+          TECH.oracle,
+          TECH.aws,
+          TECH.azure,
+          TECH.firebase,
+        ],
+      },
+      {
+        label: "CMS & eCommerce",
+        chips: [TECH.wordpress, TECH.shopify],
       },
       {
         label: "Design & Quality",
@@ -1171,7 +1205,11 @@ const ON_DEMAND_HIRING: ServicePage = {
     items: [
       {
         title: "App Development",
-        body: "React Native and Flutter developers who can join an in-flight mobile project.",
+        body: "React Native, Flutter and Xamarin developers who can join an in-flight mobile project.",
+      },
+      {
+        title: "Frontend Development",
+        body: "React, Angular and Vue developers for fast, accessible web interfaces.",
       },
       {
         title: "QA & Testing",
@@ -1183,7 +1221,7 @@ const ON_DEMAND_HIRING: ServicePage = {
       },
       {
         title: "CMS & eCommerce",
-        body: "WordPress and WooCommerce specialists for storefronts and content platforms.",
+        body: "WordPress, WooCommerce and Shopify specialists for storefronts and content platforms.",
       },
       {
         title: "UX/UI Design",
@@ -1196,6 +1234,34 @@ const ON_DEMAND_HIRING: ServicePage = {
       {
         title: "Python Development",
         body: "Python developers for services, automation and data work.",
+      },
+      {
+        title: "Java Development",
+        body: "Java developers for enterprise systems, APIs and long-lived backend services.",
+      },
+      {
+        title: "Node.js Development",
+        body: "Node.js engineers for APIs, real-time features and backend services.",
+      },
+      {
+        title: "PHP Development",
+        body: "PHP and Laravel developers to build, extend and maintain web applications.",
+      },
+      {
+        title: "Database Engineering",
+        body: "MySQL, PostgreSQL, SQL Server and Oracle specialists for design, tuning and migration.",
+      },
+      {
+        title: "Cloud & DevOps",
+        body: "AWS and Azure engineers to deploy, automate and keep your infrastructure healthy.",
+      },
+      {
+        title: "AI & Machine Learning",
+        body: "Engineers for model development, LLM integration and data-driven features.",
+      },
+      {
+        title: "Security",
+        body: "Security specialists for audits, hardening and safer releases.",
       },
     ],
   },
@@ -1238,9 +1304,7 @@ const E_LEARNING: ServicePage = {
   body: [
     "Full-scale services including personalized LMS development, courseware creation, SME hiring, curriculum localization, and interactive mobile learning solutions.",
   ],
-  image: "/services/hero/e-learning-solutions.png",
-  // Near-square flat artwork, so it is fitted rather than cropped.
-  imageFit: "contain",
+  image: "/services/hero/e-learning-solutions-hero.webp",
   imagePrompt:
     "Cinematic shot of a modern learning studio at blue hour, a recording desk with a lit screen showing softly blurred course modules and no legible text, headphones and a tablet beside it, cyan and teal glow against deep charcoal, volumetric haze, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: GraduationCap,
@@ -1410,7 +1474,7 @@ const UX_UI: ServicePage = {
     "At Wizard, every engagement begins by understanding the people behind the pixels. Only then do we begin designing.",
   ],
   emphasis: "Because assumptions create expensive products. Insights create extraordinary ones.",
-  image: "/services/uiux2.jpg",
+  image: "/services/hero/ux-ui-design-hero.webp",
   imagePrompt:
     "Cinematic close-up of a designer desk at blue hour, translucent wireframe panels floating above a drawing tablet, stylus in hand, cyan key light against deep charcoal, volumetric haze, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: PenTool,
@@ -1683,7 +1747,7 @@ const MAINTENANCE_SUPPORT: ServicePage = {
   body: [
     "From 24/7 monitoring and rapid incident response to planned enhancements and release management, our managed services team becomes an extension of yours — with the context to act fast and the discipline to act right.",
   ],
-  image: "/services/support.jpg",
+  image: "/services/hero/maintenance-support-hero.webp",
   imagePrompt:
     "Cinematic wide shot of a modern operations centre at night, a wall of softly glowing monitors showing abstract system dashboards with no legible text, two engineers in quiet conversation at a standing desk, cyan status lights against deep charcoal, volumetric haze, shallow depth of field, photorealistic, 16:9, no text, no logos",
   icon: LifeBuoy,

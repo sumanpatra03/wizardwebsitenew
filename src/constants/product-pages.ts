@@ -116,8 +116,8 @@ const SMART_COMMERCE: ProductPage = {
         body: "Optimize last-mile delivery operations with automated allocation, route optimization, real-time tracking, and delivery status updates — ensuring faster, more reliable fulfillment.",
       },
       {
-        title: "Order Fulfillment",
-        body: "Bring order processing, inventory coordination, and delivery management together through a unified fulfillment engine that ensures every order is processed accurately and efficiently.",
+        title: "User Management",
+        body: "Manage customers, staff, and partners from one central console with role-based access, secure authentication, and granular permissions — so every user sees exactly what they need, and nothing they shouldn't.",
       },
       {
         title: "Delivery Mobile App",

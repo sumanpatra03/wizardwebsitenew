@@ -1,18 +1,15 @@
-import { ArrowRight, Check } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { ClientWall } from "@/components/common/client-wall";
 import { JsonLd } from "@/components/common/json-ld";
 import { Container } from "@/components/layout/container";
-import { HeroImage } from "@/components/layout/hero-image";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import {
   BEYOND,
   CHOOSE_WIZARD,
@@ -23,10 +20,12 @@ import {
 } from "@/constants/company";
 import { DIFFERENTIATORS } from "@/constants/differentiators";
 import { STATS } from "@/constants/stats";
+import { CaptionedPhoto } from "@/features/company/captioned-photo";
+import { StruckLines } from "@/features/company/struck-lines";
 import { CtaBand } from "@/features/home/sections/cta-band";
+import { DisciplineRelay } from "@/features/industries/discipline-relay";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 
 const CRUMBS = [
   { label: "Home", href: "/" },
@@ -41,6 +40,8 @@ const NUMBER_CAPTIONS = [
   NUMBERS_BEHIND.captions.clients,
 ] as const;
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export const metadata = buildMetadata({
   title: "Why Wizard",
   description:
@@ -48,6 +49,11 @@ export const metadata = buildMetadata({
   path: "/why-wizard",
 });
 
+/**
+ * Why Wizard — laid out as an argument, in order: the claim (hero), what
+ * everyone else offers struck out (Beyond), the proof in numbers, how the
+ * work actually flows (the relay), and why clients stay.
+ */
 export default function WhyWizardPage() {
   return (
     <>
@@ -56,7 +62,15 @@ export default function WhyWizardPage() {
         eyebrow={WHY_WIZARD_PAGE.eyebrow}
         titleLines={WHY_WIZARD_PAGE.titleLines}
         lead={WHY_WIZARD_PAGE.lead}
-        aside={<HeroImage src="/about/growth-meeting.webp" aspect="3/2" />}
+        aside={
+          <CaptionedPhoto
+            src="/about/why-wizard-team.webp"
+            alt="A team working together at a computer in front of a chalkboard wall of strategy sketches"
+            caption="Strategy · Creativity · Technology — at one table"
+            aspect="aspect-[3/2]"
+            priority
+          />
+        }
       >
         <p className="text-body-lg text-fg-muted mb-8 max-w-2xl">
           {WHY_WIZARD_PAGE.body}
@@ -75,7 +89,7 @@ export default function WhyWizardPage() {
         </Button>
       </PageHero>
 
-      {/* Beyond deliverables */}
+      {/* Beyond deliverables — the commodity claims, struck out. */}
       <Section tone="subtle" backdrop className="border-border border-y">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
@@ -84,191 +98,136 @@ export default function WhyWizardPage() {
             </Reveal>
 
             <div className="lg:col-span-7">
-              <Stagger stagger={0.09} className="flex flex-col gap-2">
-                {BEYOND.anyone.map((line) => (
-                  <StaggerItem
-                    key={line}
-                    as="p"
-                    direction="left"
-                    className="font-display text-display-md text-fg-subtle"
-                  >
-                    {line}
-                  </StaggerItem>
-                ))}
-              </Stagger>
+              <StruckLines lines={BEYOND.anyone} />
 
               <Reveal delay={0.2}>
-                <p className="text-body-lg text-fg-muted mt-8">{BEYOND.difference}</p>
-                <p className="font-display text-heading-md text-accent mt-6">
-                  {BEYOND.hook}
-                </p>
-                <p className="text-body-lg text-fg-muted mt-6">{BEYOND.body}</p>
+                <p className="text-body-lg text-fg mt-10 max-w-2xl">{BEYOND.difference}</p>
+                <p className="font-display text-display-md text-accent mt-8">{BEYOND.hook}</p>
+                <p className="text-body-lg text-fg-muted mt-6 max-w-2xl">{BEYOND.body}</p>
               </Reveal>
             </div>
           </div>
         </Container>
       </Section>
 
-      {/* The numbers behind the story */}
+      {/* The numbers behind the story — a ledger, not three tiles. */}
       <Section>
         <Container>
-          <SectionHeading eyebrow="By The Numbers" title={NUMBERS_BEHIND.title} />
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <p className="text-label text-accent uppercase">By the numbers</p>
+              <h2 className="text-display-lg text-fg mt-4 text-balance">{NUMBERS_BEHIND.title}</h2>
+            </div>
 
-          <Stagger
-            stagger={0.12}
-            className="border-border mt-14 grid gap-10 border-y py-14 sm:grid-cols-3 sm:gap-8"
-          >
-            {STATS.map((stat, index) => (
-              <StaggerItem
-                key={stat.label}
-                className={
-                  index > 0 ? "sm:border-border sm:border-l sm:pl-8" : "sm:pr-2"
-                }
-              >
-                <p className="font-display text-display-xl text-fg leading-none">
-                  <CountUp value={stat.value} suffix={stat.suffix} />
-                  <span className="sr-only"> {stat.label}</span>
-                </p>
-                <p className="text-body-base text-fg-muted mt-4 max-w-xs">
-                  {NUMBER_CAPTIONS[index]}
-                </p>
-              </StaggerItem>
-            ))}
-          </Stagger>
+            <Stagger stagger={0.12} as="ul" className="border-border border-t lg:col-span-8">
+              {STATS.map((stat, index) => (
+                <StaggerItem
+                  key={stat.label}
+                  as="li"
+                  className="border-border grid items-baseline gap-x-10 gap-y-3 border-b py-8 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]"
+                >
+                  <p className="font-display text-display-xl text-fg leading-none tabular-nums">
+                    <CountUp value={stat.value} suffix={stat.suffix} />
+                  </p>
+                  <div>
+                    <p className="font-display text-heading-md text-fg">{stat.label}</p>
+                    <p className="text-body-base text-fg-muted mt-2 max-w-md">
+                      {NUMBER_CAPTIONS[index]}
+                    </p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
         </Container>
       </Section>
 
-      {/* End-to-end expertise */}
-      {/* End-to-End Expertise.
-          The growth-chart backdrop from About Us, behind a scrim heavy enough
-          to keep the heading and the card grid at AA. No `backdrop` grid here:
-          the beams and the chart lines read as two competing patterns. */}
-      <Section
-        tone="subtle"
-        className="border-border relative overflow-hidden border-y"
-      >
-        <div aria-hidden="true" className="absolute inset-0 -z-10">
-          <Image
-            src="/about/growth-backdrop.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-right"
-          />
-          {/* Flat scrim, not the directional one About Us uses — the cards
-              here run the full width, so no side can be left uncovered. */}
-          <div className="bg-bg-subtle/88 absolute inset-0" />
-          <div className="from-bg-subtle to-bg-subtle absolute inset-0 bg-gradient-to-b via-transparent" />
-        </div>
-
+      {/* End-to-end expertise — the five disciplines as one relay. */}
+      <Section tone="subtle" backdrop className="border-border border-y">
         <Container>
           <SectionHeading
             eyebrow="End-to-End Expertise"
             title="Five disciplines that usually live in five different agencies."
             description="Which is why the handoffs between them are where most projects lose momentum. Here they do not exist."
           />
-
-          <Stagger
-            stagger={0.07}
-            className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {COMPETENCIES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <StaggerItem key={item.name}>
-                  <Card interactive className="h-full p-7">
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex text-accent"
-                    >
-                      <Icon className="size-6" strokeWidth={1.5} />
-                    </span>
-                    <h3 className="font-display text-heading-md text-fg mt-6">
-                      {item.name}
-                    </h3>
-                    <p className="text-body-sm text-fg-muted mt-3">{item.body}</p>
-                  </Card>
-                </StaggerItem>
-              );
-            })}
-          </Stagger>
+          <DisciplineRelay items={COMPETENCIES.map(({ name, body }) => ({ name, body }))} />
         </Container>
       </Section>
 
-      {/* Why clients choose Wizard */}
+      {/* Why clients choose Wizard. */}
       <Section>
         <Container>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <Reveal>
-                <h2 className="text-display-lg text-fg text-balance">
-                  {CHOOSE_WIZARD.title}
-                </h2>
+                <h2 className="text-display-lg text-fg text-balance">{CHOOSE_WIZARD.title}</h2>
               </Reveal>
 
-              <Stagger delay={0.12} className="mt-9 flex flex-col gap-3.5">
-                {CHOOSE_WIZARD.reasons.map((reason) => (
+              <Stagger as="ol" delay={0.1} className="border-border mt-10 border-t">
+                {CHOOSE_WIZARD.reasons.map((reason, index) => (
                   <StaggerItem
                     key={reason}
-                    as="p"
-                    direction="left"
-                    className="text-body-lg text-fg flex items-start gap-3"
+                    as="li"
+                    className="border-border flex items-baseline gap-5 border-b py-5"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex mt-1 shrink-0 text-accent"
-                    >
-                      <Check className="size-4" strokeWidth={2} />
+                    <span className="font-mono text-label text-accent tabular-nums">
+                      {pad(index + 1)}
                     </span>
-                    {reason}
+                    <span className="font-display text-heading-lg text-fg">{reason}</span>
                   </StaggerItem>
                 ))}
               </Stagger>
-
-              <Reveal delay={0.3}>
-                <div className="border-accent mt-10 border-l-2 pl-6">
-                  {CHOOSE_WIZARD.closing.map((line) => (
-                    <p key={line} className="font-display text-heading-md text-fg">
-                      {line}
-                    </p>
-                  ))}
-                </div>
-              </Reveal>
             </div>
 
-            <Stagger
-              stagger={0.06}
-              className="grid gap-4 sm:grid-cols-2 lg:col-span-7 xl:grid-cols-3"
-            >
-              {DIFFERENTIATORS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <StaggerItem key={item.title}>
-                    <div
-                      className={cn(
-                        "group/card border-border bg-surface h-full rounded-xl border p-6",
-                        "transition-[border-color,box-shadow,transform]",
-                        "duration-(--duration-fast) ease-(--ease-out-quart)",
-                        "hover:border-accent/45 hover:shadow-card-hover hover:-translate-y-1",
-                        "motion-reduce:hover:translate-y-0",
+            {/* The promise, set as type: "your" becomes "our". */}
+            <Reveal delay={0.15} className="lg:col-span-6 lg:col-start-7 lg:self-center">
+              <div className="flex flex-col gap-4">
+                {CHOOSE_WIZARD.closing.map((line) => {
+                  const [before, after] = line.split(/ our /);
+                  return (
+                    <p key={line} className="font-display text-display-md text-fg-subtle text-balance">
+                      {after !== undefined ? (
+                        <>
+                          {before} <span className="text-accent">our</span> {after}
+                        </>
+                      ) : (
+                        line
                       )}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="inline-flex text-accent"
-                      >
-                        <Icon className="size-6" strokeWidth={1.5} />
-                      </span>
-                      <h3 className="font-display text-heading-sm text-fg mt-5 text-balance">
-                        {item.title}
-                      </h3>
-                      <p className="text-body-sm text-fg-muted mt-2">
-                        {item.description}
-                      </p>
-                    </div>
-                  </StaggerItem>
-                );
-              })}
+                    </p>
+                  );
+                })}
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Nine commitments, as a two-column ledger. */}
+          <div className="mt-24 lg:mt-28">
+            <div className="flex items-baseline justify-between gap-6">
+              <h3 className="font-display text-heading-lg text-fg">What you can hold us to</h3>
+              <p className="font-mono text-label tracking-normal text-fg-subtle">
+                {pad(DIFFERENTIATORS.length)} commitments
+              </p>
+            </div>
+            <Stagger
+              as="ul"
+              stagger={0.04}
+              className="border-border mt-8 grid border-t gap-x-14 md:grid-cols-2"
+            >
+              {DIFFERENTIATORS.map((item, index) => (
+                <StaggerItem
+                  key={item.title}
+                  as="li"
+                  className="border-border grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-b py-5"
+                >
+                  <span className="font-mono text-label text-fg-subtle tabular-nums pt-1">
+                    {pad(index + 1)}
+                  </span>
+                  <span>
+                    <span className="font-display text-heading-sm text-fg block">{item.title}</span>
+                    <span className="text-body-sm text-fg-muted mt-1 block">{item.description}</span>
+                  </span>
+                </StaggerItem>
+              ))}
             </Stagger>
           </div>
         </Container>

@@ -60,6 +60,35 @@ export const PILLARS = [
   },
 ] as const;
 
+/**
+ * The same three statements, set as the About page's tinted cards: a short
+ * two-part title (the second part carries the card's tint) over the full
+ * statement from `PILLARS`. Tints stay within the brand's cyan–blue family.
+ */
+export const PILLAR_CARDS = [
+  {
+    label: "Mission",
+    title: ["Technology, made", "simple."],
+    body: PILLARS[0].body,
+    tint: "#24b0dc",
+    mark: "mission",
+  },
+  {
+    label: "Our Values",
+    title: ["Do the right thing,", "every time."],
+    body: PILLARS[1].body,
+    tint: "#2dd4bf",
+    mark: "values",
+  },
+  {
+    label: "Vision",
+    title: ["A partner,", "not a vendor."],
+    body: PILLARS[2].body,
+    tint: "#6b8cff",
+    mark: "vision",
+  },
+] as const;
+
 export type TimelineEntry = {
   period: string;
   title: string;

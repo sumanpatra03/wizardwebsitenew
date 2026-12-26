@@ -1,21 +1,21 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { ClientWall } from "@/components/common/client-wall";
 import { JsonLd } from "@/components/common/json-ld";
 import { TestimonialsCarousel } from "@/components/common/testimonials-carousel";
 import { Container } from "@/components/layout/container";
-import { HeroImage } from "@/components/layout/hero-image";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { CLIENTS_COPY, ENGAGEMENT_MODELS, WORK_WITH_US } from "@/constants/company";
 import { SITE } from "@/constants/site";
 import { TECH_CATEGORIES } from "@/constants/tech-stack";
 import { TESTIMONIALS_HEADING } from "@/constants/testimonials";
+import { CaptionedPhoto } from "@/features/company/captioned-photo";
+import { EngagementPicker } from "@/features/company/engagement-picker";
 import { CtaBand } from "@/features/home/sections/cta-band";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
@@ -33,6 +33,18 @@ export const metadata = buildMetadata({
   path: "/work-with-us",
 });
 
+const arrow = (
+  <ArrowRight
+    aria-hidden="true"
+    className="size-4 transition-transform duration-(--duration-fast) group-hover:translate-x-1 motion-reduce:translate-none"
+  />
+);
+
+/**
+ * Work With Us — two audiences on one page: companies hiring our people
+ * (the comparison sheet) and people who might join them (real photos of the
+ * team, and the stack they would work in).
+ */
 export default function WorkWithUsPage() {
   return (
     <>
@@ -41,10 +53,17 @@ export default function WorkWithUsPage() {
         eyebrow={WORK_WITH_US.eyebrow}
         titleLines={WORK_WITH_US.titleLines}
         lead={WORK_WITH_US.lead}
-        aside={<HeroImage src="/about/team-brainstorming.webp" />}
+        aside={
+          <CaptionedPhoto
+            src="/gallery/team-client-group-2021.jpg"
+            alt="The Wizard Communications team together with a client's team"
+            caption="With a client's team — 2021"
+            priority
+          />
+        }
       />
 
-      {/* Engagement models */}
+      {/* Engagement models — compared side by side, with a picker. */}
       <Section tone="subtle" backdrop className="border-border border-y">
         <Container>
           <SectionHeading
@@ -55,66 +74,47 @@ export default function WorkWithUsPage() {
               <Button asChild size="lg">
                 <Link href={WORK_WITH_US.models.cta.href}>
                   {WORK_WITH_US.models.cta.label}
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="size-4 transition-transform duration-(--duration-fast) group-hover:translate-x-1 motion-reduce:translate-none"
-                  />
+                  {arrow}
                 </Link>
               </Button>
             }
           />
-
-          <Stagger stagger={0.08} className="mt-14 grid gap-5 lg:grid-cols-3">
-            {ENGAGEMENT_MODELS.map((model, index) => (
-              <StaggerItem key={model.name}>
-                <Card interactive className="flex h-full flex-col p-7 sm:p-8">
-                  <span
-                    aria-hidden="true"
-                    className="font-display text-heading-md text-accent/50"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  <h3 className="font-display text-heading-md text-fg mt-5 text-balance">
-                    {model.name}
-                  </h3>
-
-                  <p className="text-body-sm text-fg-muted mt-3 flex-1">
-                    {model.summary}
-                  </p>
-
-                  <ul className="border-border mt-6 flex flex-col gap-2.5 border-t pt-6">
-                    {model.detail.map((point) => (
-                      <li
-                        key={point}
-                        className="text-body-sm text-fg-muted flex items-start gap-2.5"
-                      >
-                        <Check
-                          aria-hidden="true"
-                          className="text-accent mt-1 size-3.5 shrink-0"
-                          strokeWidth={3}
-                        />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <EngagementPicker models={ENGAGEMENT_MODELS} />
         </Container>
       </Section>
 
       {/* Join the team */}
       <Section>
         <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
+            {/* Two photos, staggered like prints on a desk. */}
+            <div className="lg:col-span-5">
               <Reveal>
-                <p className="text-label text-accent mb-6 uppercase">
+                <CaptionedPhoto
+                  src="/about/join-team-huddle.webp"
+                  alt="A team huddling with hands together to celebrate a win"
+                  caption="Wins are shared here"
+                  sizes="(min-width: 1024px) 36vw, 92vw"
+                  className="lg:w-[88%]"
+                />
+              </Reveal>
+              <Reveal delay={0.15}>
+                <CaptionedPhoto
+                  src="/about/join-team-ideas.webp"
+                  alt="Colleagues working through ideas on sticky notes on a glass wall"
+                  caption="So is the thinking"
+                  sizes="(min-width: 1024px) 30vw, 92vw"
+                  className="mt-8 sm:ml-auto sm:w-3/4 lg:w-[72%]"
+                />
+              </Reveal>
+            </div>
+
+            <div className="lg:col-span-6 lg:col-start-7">
+              <Reveal>
+                <p className="text-label text-accent uppercase">
                   {WORK_WITH_US.culture.eyebrow}
                 </p>
-                <h2 className="text-display-lg text-fg text-balance">
+                <h2 className="text-display-lg text-fg mt-5 text-balance">
                   {WORK_WITH_US.culture.title}
                 </h2>
               </Reveal>
@@ -131,43 +131,47 @@ export default function WorkWithUsPage() {
                 ))}
               </Stagger>
 
-              <Reveal delay={0.28}>
-                <p className="font-display text-heading-md text-accent mt-8">
+              <Reveal delay={0.25}>
+                <p className="font-display text-heading-md text-fg mt-8 border-accent border-l-2 pl-5">
                   {WORK_WITH_US.culture.closing}
                 </p>
-                <div className="mt-9 flex flex-wrap items-center gap-4">
-                  <Button asChild size="lg" variant="outline">
+                <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <Button asChild size="lg">
                     <a href={`mailto:${SITE.contact.email}`}>
                       Send us your CV
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="size-4 transition-transform duration-(--duration-fast) group-hover:translate-x-1 motion-reduce:translate-none"
-                      />
+                      {arrow}
                     </a>
                   </Button>
-                  <p className="text-body-sm text-fg-subtle">{SITE.contact.email}</p>
+                  <Link
+                    href="/careers"
+                    className="text-body-sm text-fg-muted underline decoration-border underline-offset-4 transition-colors duration-(--duration-fast) hover:text-fg hover:decoration-accent"
+                  >
+                    See open roles
+                  </Link>
                 </div>
+                <p className="font-mono text-label tracking-normal text-fg-subtle mt-4">
+                  {SITE.contact.email}
+                </p>
+              </Reveal>
+
+              {/* What you would be working with — a spec list, not a card. */}
+              <Reveal delay={0.3} className="mt-16">
+                <h3 className="font-display text-heading-sm text-fg">What you would work with</h3>
+                <dl className="border-border mt-5 border-t">
+                  {TECH_CATEGORIES.map((category) => (
+                    <div
+                      key={category.label}
+                      className="border-border grid gap-2 border-b py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
+                    >
+                      <dt className="font-mono text-label tracking-normal text-fg-subtle">
+                        {category.label}
+                      </dt>
+                      <dd className="text-body-sm text-fg">{category.items.join(" · ")}</dd>
+                    </div>
+                  ))}
+                </dl>
               </Reveal>
             </div>
-
-            {/* What you would be working with. */}
-            <Reveal delay={0.2} className="lg:col-span-5">
-              <Card className="h-full p-7 sm:p-8">
-                <p className="text-label text-accent uppercase">Our Stack</p>
-                <ul className="mt-6 flex flex-col gap-5">
-                  {TECH_CATEGORIES.map((category) => (
-                    <li key={category.label}>
-                      <p className="text-body-sm text-fg font-semibold">
-                        {category.label}
-                      </p>
-                      <p className="text-body-sm text-fg-muted mt-1">
-                        {category.items.join(" · ")}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            </Reveal>
           </div>
         </Container>
       </Section>

@@ -12,7 +12,6 @@ import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
-import { Card } from "@/components/ui/card";
 import {
   ABOUT,
   CLIENTS_COPY,
@@ -21,7 +20,7 @@ import {
   GROWTH_PARTNER,
   LEADERSHIP,
   MILESTONES,
-  PILLARS,
+  PILLAR_CARDS,
   STORY,
   TEAM,
   TIMELINE,
@@ -29,6 +28,7 @@ import {
 } from "@/constants/company";
 import { STATS } from "@/constants/stats";
 import { TESTIMONIALS_HEADING } from "@/constants/testimonials";
+import { PillarCards } from "@/features/about/pillar-cards";
 import { TeamCarousel } from "@/features/about/team-carousel";
 import { CtaBand } from "@/features/home/sections/cta-band";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -176,28 +176,14 @@ export default function AboutUsPage() {
       {/* Mission, Values, Vision */}
       <Section>
         <Container>
-          <Stagger stagger={0.1} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {PILLARS.map((pillar) => (
-              <StaggerItem key={pillar.label}>
-                <Card className="h-full p-7 sm:p-8">
-                  <p className="text-label text-accent uppercase">{pillar.label}</p>
-                  {"lead" in pillar && pillar.lead ? (
-                    <p className="font-display text-heading-md text-fg mt-5 text-balance">
-                      {pillar.lead}
-                    </p>
-                  ) : null}
-                  <p
-                    className={cn(
-                      "text-body-base text-fg-muted",
-                      "lead" in pillar && pillar.lead ? "mt-4" : "mt-5",
-                    )}
-                  >
-                    {pillar.body}
-                  </p>
-                </Card>
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <SectionHeading
+            eyebrow="Who we are"
+            title="What we stand for."
+            description="Three statements we hold ourselves to, on every project."
+          />
+          <div className="mt-14">
+            <PillarCards items={PILLAR_CARDS} />
+          </div>
         </Container>
       </Section>
 

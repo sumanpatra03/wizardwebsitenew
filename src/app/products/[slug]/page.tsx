@@ -84,7 +84,13 @@ export default async function ProductDetailPage({
    */
   const blocks: ((tone: "default" | "subtle") => ReactNode)[] = [
     (tone) => (
-      <ServiceOfferings key="modules" eyebrow="Modules" {...modules} tone={tone} />
+      <ServiceOfferings
+        key="modules"
+        eyebrow="Modules"
+        countLabel={["module", "modules"]}
+        {...modules}
+        tone={tone}
+      />
     ),
   ];
 
@@ -113,6 +119,7 @@ export default async function ProductDetailPage({
       <ServiceOfferings
         key="advanced"
         eyebrow="Advanced features"
+        countLabel={["feature", "features"]}
         {...advanced}
         tone={tone}
       />

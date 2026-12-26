@@ -243,11 +243,11 @@ export function UxUiDetailPage({
     <div className="relative">
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border shadow-card">
         <Image
-          src="/services/uiux2.jpg"
+          src="/services/hero/ux-ui-design-hero.webp"
           alt="UX/UI Design and Experience Intelligence"
           fill
           priority
-          sizes="(min-width: 1024px) 50vw, 92vw"
+          sizes="(min-width: 1024px) 60vw, 92vw"
           className="object-cover"
         />
         <span

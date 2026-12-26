@@ -88,7 +88,7 @@ export function PageHero({
             // a much taller column of copy, so it lined up with nothing. Its
             // top edge now sits on the same line the eyebrow starts on.
             aside &&
-              "grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-14",
+              "grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-10",
           )}
         >
           <div>

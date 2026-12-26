@@ -25,7 +25,7 @@ const cardVariants = cva(
       },
       interactive: {
         true: [
-          "group/card cursor-pointer",
+          "group/card",
           "hover:-translate-y-1 hover:border-accent/45 hover:shadow-card-hover",
           "focus-within:-translate-y-1 focus-within:border-accent/45",
           "motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0",
