@@ -122,13 +122,6 @@ export default async function CaseStudyPage({
         aside={
           project.image ? (
             <div className="relative">
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "pointer-events-none absolute -inset-6 -z-10 rounded-[2rem]",
-                  "bg-accent/12 blur-3xl",
-                )}
-              />
               {/*
                * 9:10, the ratio these poster cards are drawn at, so the
                * artwork is never cropped — and capped rather than filling the

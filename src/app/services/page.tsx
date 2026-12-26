@@ -126,14 +126,9 @@ export default function ServicesPage() {
                   <Card interactive className="h-full p-7">
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        "grid size-12 place-items-center rounded-lg",
-                        "bg-accent-muted text-accent transition-transform",
-                        "duration-(--duration-fast) group-hover/card:scale-110",
-                        "motion-reduce:group-hover/card:scale-100",
-                      )}
+                      className="inline-flex text-accent"
                     >
-                      <Icon className="size-5" />
+                      <Icon className="size-6" strokeWidth={1.5} />
                     </span>
                     <h3 className="font-display text-heading-md mt-6 text-fg">
                       {item.name}

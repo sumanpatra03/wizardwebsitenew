@@ -52,10 +52,6 @@ export function PageHero({
         className,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="bg-mesh pointer-events-none absolute inset-0 opacity-70"
-      />
 
       {/* Grid and beams share one masked, clipped layer — the same treatment
           the home hero uses. This section sets `bg-bg` to hide the fixed

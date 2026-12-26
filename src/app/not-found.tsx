@@ -14,7 +14,7 @@ export default function NotFound() {
   // No grid of its own: this section paints no background colour, so the fixed
   // PageBackdrop grid and beams already show through.
   return (
-    <section className="bg-mesh relative flex min-h-[70svh] items-center py-section">
+    <section className="relative flex min-h-[70svh] items-center py-section">
       <Container className="relative text-center">
         <p className="text-label mb-6 uppercase text-accent">Error 404</p>
         <h1 className="text-display-xl mx-auto max-w-2xl text-fg">

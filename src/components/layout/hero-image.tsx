@@ -29,13 +29,6 @@ export function HeroImage({
 }) {
   return (
     <div className={cn("relative", className)}>
-      <span
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute -inset-6 -z-10 rounded-[2rem]",
-          "bg-accent/12 blur-3xl",
-        )}
-      />
 
       <div
         className={cn(

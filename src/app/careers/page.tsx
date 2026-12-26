@@ -61,13 +61,6 @@ export default function CareersPage() {
               {/* Photograph, so it gets the framed treatment the service and
                   product heroes use — not the frameless one the transparent
                   illustrations get. */}
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "pointer-events-none absolute -inset-6 -z-10 rounded-[2rem]",
-                  "bg-accent/12 blur-3xl",
-                )}
-              />
               <div
                 className={cn(
                   "relative aspect-[3/2] w-full overflow-hidden rounded-xl",

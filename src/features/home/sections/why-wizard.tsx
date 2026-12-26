@@ -62,9 +62,9 @@ export function WhyWizard() {
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-pill bg-accent-muted text-accent"
+                    className="inline-flex mt-1 shrink-0 text-accent"
                   >
-                    <Check className="size-3" strokeWidth={3} />
+                    <Check className="size-4" strokeWidth={2} />
                   </span>
                   {promise}
                 </StaggerItem>
@@ -91,14 +91,9 @@ export function WhyWizard() {
                   >
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        "grid size-11 place-items-center rounded-lg",
-                        "bg-accent-muted text-accent transition-transform",
-                        "duration-(--duration-fast) group-hover/card:scale-110",
-                        "motion-reduce:group-hover/card:scale-100",
-                      )}
+                      className="inline-flex text-accent"
                     >
-                      <Icon className="size-5" />
+                      <Icon className="size-6" strokeWidth={1.5} />
                     </span>
 
                     <h3 className="font-display text-heading-sm mt-5 text-fg">

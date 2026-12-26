@@ -75,13 +75,6 @@ export default function IndustriesPage() {
             <div className="relative">
               {/* Accent bloom behind the frame, as on the service and product
                   heroes. */}
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "pointer-events-none absolute -inset-6 -z-10 rounded-[2rem]",
-                  "bg-accent/12 blur-3xl",
-                )}
-              />
               <div
                 className={cn(
                   "relative aspect-[16/9] w-full overflow-hidden rounded-xl",
@@ -160,14 +153,9 @@ export default function IndustriesPage() {
                   <Card interactive className="flex h-full flex-col p-6">
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        "grid size-11 place-items-center rounded-lg",
-                        "bg-accent-muted text-accent transition-transform",
-                        "duration-(--duration-fast) group-hover/card:scale-110",
-                        "motion-reduce:group-hover/card:scale-100",
-                      )}
+                      className="inline-flex text-accent"
                     >
-                      <Icon className="size-5" />
+                      <Icon className="size-6" strokeWidth={1.5} />
                     </span>
 
                     <h3 className="font-display text-heading-sm mt-5 text-balance text-fg">
@@ -221,14 +209,9 @@ export default function IndustriesPage() {
                   <Card interactive className="h-full p-7">
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        "grid size-12 place-items-center rounded-lg",
-                        "bg-accent-muted text-accent transition-transform",
-                        "duration-(--duration-fast) group-hover/card:scale-110",
-                        "motion-reduce:group-hover/card:scale-100",
-                      )}
+                      className="inline-flex text-accent"
                     >
-                      <Icon className="size-5" />
+                      <Icon className="size-6" strokeWidth={1.5} />
                     </span>
                     <h3 className="font-display text-heading-md mt-6 text-fg">
                       {item.name}

@@ -198,7 +198,7 @@ export function CareersCanvas({ image }: CareersCanvasProps) {
           className="object-cover object-center lg:object-left"
         />
       ) : (
-        <div aria-hidden="true" className="bg-mesh bg-ink-950 absolute inset-0">
+        <div aria-hidden="true" className="bg-ink-950 absolute inset-0">
           <div className="bg-grid absolute inset-0 opacity-50" />
         </div>
       )}

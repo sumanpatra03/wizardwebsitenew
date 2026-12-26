@@ -182,13 +182,6 @@ export default async function ServiceDetailPage({
       {/* Accent bloom behind the frame. Without it the artwork sits on the
           dark canvas as a flat rectangle; this gives the half of the
           composition it occupies some weight of its own. */}
-      <span
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute -inset-6 -z-10 rounded-[2rem]",
-          "bg-accent/12 blur-3xl",
-        )}
-      />
 
       {/* Fitted artwork gets no frame at all. These are transparent
           illustrations, so a bordered, filled card would draw a box around

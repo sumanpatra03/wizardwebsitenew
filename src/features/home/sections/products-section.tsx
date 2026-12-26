@@ -43,14 +43,9 @@ export function ProductsSection() {
                   <div className="flex items-start justify-between gap-5">
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        "grid size-12 shrink-0 place-items-center rounded-lg",
-                        "bg-accent-muted text-accent transition-transform",
-                        "duration-(--duration-fast) group-hover/card:scale-110",
-                        "motion-reduce:group-hover/card:scale-100",
-                      )}
+                      className="inline-flex shrink-0 text-accent"
                     >
-                      <Icon className="size-5" />
+                      <Icon className="size-6" strokeWidth={1.5} />
                     </span>
 
                     <span className="text-label rounded-pill border border-border px-3 py-1.5 text-right uppercase text-fg-subtle">

@@ -64,9 +64,6 @@
   --shadow-overlay: 0 32px 80px -24px rgb(0 0 0 / 0.85);
 
   /* Ambient background art */
-  --mesh-1: rgb(36 176 220 / 0.22);
-  --mesh-2: rgb(60 155 185 / 0.16);
-  --mesh-3: rgb(18 91 115 / 0.2);
   --grid-line: rgb(255 255 255 / 0.045);
   /* Travelling grid beams. Kept deliberately faint — these sit behind body
      copy, so they should register as movement, not as content. */
@@ -114,9 +111,6 @@
     0 24px 48px -16px rgb(16 24 40 / 0.18);
   --shadow-overlay: 0 32px 80px -24px rgb(16 24 40 / 0.25);
 
-  --mesh-1: rgb(36 176 220 / 0.16);
-  --mesh-2: rgb(60 155 185 / 0.12);
-  --mesh-3: rgb(123 205 230 / 0.18);
   --grid-line: rgb(11 13 15 / 0.05);
   /* Fainter still on white, where a bright halo reads as a smudge. */
   --beam-line: rgb(36 176 220 / 0.4);

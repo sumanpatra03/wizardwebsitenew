@@ -94,9 +94,6 @@ export function ServiceOutcomes({
           <Card
             className={cn(
               "border-accent/25 bg-bg-elevated p-7 sm:p-8",
-              // The mesh is what stops the accented panel reading as a flat
-              // block of colour beside the muted one.
-              "bg-mesh",
             )}
           >
             <h3 className="text-label uppercase text-accent">

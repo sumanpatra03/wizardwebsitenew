@@ -241,13 +241,6 @@ export function UxUiDetailPage({
 }) {
   const heroImage = (
     <div className="relative">
-      <span
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute -inset-6 -z-10 rounded-[2rem]",
-          "bg-accent/15 blur-3xl",
-        )}
-      />
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border shadow-card">
         <Image
           src="/services/uiux2.jpg"
@@ -401,8 +394,8 @@ export function UxUiDetailPage({
               {BEHAVIOURAL_LENSES.map(({ title, icon: Icon }) => (
                 <StaggerItem key={title}>
                   <Card interactive className="flex flex-col items-center p-6 text-center">
-                    <span className="grid size-12 place-items-center rounded-xl bg-accent-muted text-accent">
-                      <Icon className="size-6" />
+                    <span aria-hidden="true" className="inline-flex text-accent">
+                      <Icon className="size-6" strokeWidth={1.5} />
                     </span>
                     <span className="font-display text-heading-sm mt-4 text-fg">{title}</span>
                   </Card>
@@ -700,8 +693,8 @@ export function UxUiDetailPage({
             {AI_RESEARCH_AREAS.map((area) => (
               <StaggerItem key={area}>
                 <Card interactive className="flex items-center gap-4 p-6">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-accent-muted text-accent">
-                    <Cpu className="size-5" />
+                  <span aria-hidden="true" className="inline-flex shrink-0 text-accent">
+                    <Cpu className="size-6" strokeWidth={1.5} />
                   </span>
                   <span className="font-display text-heading-sm text-fg">{area}</span>
                 </Card>
@@ -834,7 +827,7 @@ export function UxUiDetailPage({
       {/* 12. NEXT CHAPTER: DESIGNING THE FUTURE */}
       <Section tone="subtle" backdrop className="border-y border-border">
         <Container>
-          <div className="rounded-2xl border border-accent/25 bg-mesh p-8 text-center sm:p-14">
+          <div className="rounded-2xl border border-accent/25 p-8 text-center sm:p-14">
             <span className="text-label uppercase tracking-widest text-accent">
               Next Chapter
             </span>

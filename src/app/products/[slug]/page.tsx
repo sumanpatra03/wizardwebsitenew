@@ -126,13 +126,6 @@ export default async function ProductDetailPage({
   const heroImage = (
     <div className="relative">
       {/* Accent bloom behind the frame, matching the service pages. */}
-      <span
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute -inset-6 -z-10 rounded-[2rem]",
-          "bg-accent/12 blur-3xl",
-        )}
-      />
       <div
         className={cn(
           "relative aspect-[16/9] w-full overflow-hidden rounded-xl",

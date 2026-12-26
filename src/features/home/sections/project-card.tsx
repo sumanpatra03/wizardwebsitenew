@@ -61,7 +61,7 @@ export function ProjectCard({
         </div>
       ) : (
         /* Generated fallback */
-        <div aria-hidden="true" className={cn("bg-mesh", MEDIA)}>
+        <div aria-hidden="true" className={MEDIA}>
           <div className="bg-grid absolute inset-0 opacity-70" />
           <span
             className={cn(
@@ -137,7 +137,7 @@ export function ProjectsEndCard({
       interactive
       variant="flat"
       className={cn(
-        "bg-mesh flex h-full flex-col items-start justify-end border-dashed p-7",
+        "flex h-full flex-col items-start justify-end border-dashed p-7",
         className,
       )}
     >

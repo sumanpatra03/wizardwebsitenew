@@ -258,9 +258,9 @@ function DetailCard({
       <Card className="flex gap-4 p-5">
         <span
           aria-hidden="true"
-          className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent-muted text-accent"
+          className="inline-flex shrink-0 text-accent"
         >
-          <Icon className="size-5" />
+          <Icon className="size-6" strokeWidth={1.5} />
         </span>
         <span className="flex min-w-0 flex-col gap-1">
           <span className="text-label uppercase text-fg-subtle">{label}</span>

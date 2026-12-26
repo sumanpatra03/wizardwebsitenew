@@ -99,16 +99,16 @@ const SERVICE_LINKS: readonly NavLink[] = [
     icon: BrainCircuit,
   },
   {
-    label: "E-Learning Solutions",
-    href: "/services/e-learning-solutions",
-    description: "Courseware, LMS and localisation that lands.",
-    icon: GraduationCap,
-  },
-  {
     label: "Security",
     href: "/services/security",
     description: "Protecting data with robust cybersecurity.",
     icon: ShieldCheck,
+  },
+  {
+    label: "E-Learning Solutions",
+    href: "/services/e-learning-solutions",
+    description: "Courseware, LMS and localisation that lands.",
+    icon: GraduationCap,
   },
   {
     label: "Digital Marketing",

@@ -179,14 +179,9 @@ export default function WhyWizardPage() {
                   <Card interactive className="h-full p-7">
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        "grid size-12 place-items-center rounded-lg",
-                        "bg-accent-muted text-accent transition-transform",
-                        "duration-(--duration-fast) group-hover/card:scale-110",
-                        "motion-reduce:group-hover/card:scale-100",
-                      )}
+                      className="inline-flex text-accent"
                     >
-                      <Icon className="size-5" />
+                      <Icon className="size-6" strokeWidth={1.5} />
                     </span>
                     <h3 className="font-display text-heading-md text-fg mt-6">
                       {item.name}
@@ -221,9 +216,9 @@ export default function WhyWizardPage() {
                   >
                     <span
                       aria-hidden="true"
-                      className="rounded-pill bg-accent-muted text-accent mt-1.5 grid size-5 shrink-0 place-items-center"
+                      className="inline-flex mt-1 shrink-0 text-accent"
                     >
-                      <Check className="size-3" strokeWidth={3} />
+                      <Check className="size-4" strokeWidth={2} />
                     </span>
                     {reason}
                   </StaggerItem>
@@ -260,14 +255,9 @@ export default function WhyWizardPage() {
                     >
                       <span
                         aria-hidden="true"
-                        className={cn(
-                          "grid size-11 place-items-center rounded-lg",
-                          "bg-accent-muted text-accent transition-transform",
-                          "duration-(--duration-fast) group-hover/card:scale-110",
-                          "motion-reduce:group-hover/card:scale-100",
-                        )}
+                        className="inline-flex text-accent"
                       >
-                        <Icon className="size-5" />
+                        <Icon className="size-6" strokeWidth={1.5} />
                       </span>
                       <h3 className="font-display text-heading-sm text-fg mt-5 text-balance">
                         {item.title}

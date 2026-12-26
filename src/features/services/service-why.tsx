@@ -64,14 +64,9 @@ export function ServiceWhy({
               <Card interactive className="flex h-full flex-col p-7">
                 <span
                   aria-hidden="true"
-                  className={cn(
-                    "grid size-11 place-items-center rounded-lg",
-                    "bg-accent-muted text-accent transition-transform",
-                    "duration-(--duration-fast) group-hover/card:scale-110",
-                    "motion-reduce:group-hover/card:scale-100",
-                  )}
+                  className="inline-flex text-accent"
                 >
-                  <Check className="size-5" />
+                  <Check className="size-6" strokeWidth={1.5} />
                 </span>
 
                 <h3 className="font-display text-heading-md mt-6 text-balance text-fg">

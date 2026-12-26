@@ -23,10 +23,6 @@ export function CtaBand() {
     <Section className="overflow-hidden">
       {/* No grid of its own — this section paints no background, so the fixed
           PageBackdrop grid and its beams already show through. */}
-      <div
-        aria-hidden="true"
-        className="bg-mesh pointer-events-none absolute inset-0"
-      />
 
       <Container className="relative">
         <div className="mx-auto max-w-3xl text-center">

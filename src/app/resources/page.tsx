@@ -77,12 +77,9 @@ export default function ResourcesPage() {
                 <div>
                   <span
                     aria-hidden="true"
-                    className={cn(
-                      "grid size-12 place-items-center rounded-lg",
-                      "bg-accent-muted text-accent",
-                    )}
+                    className="inline-flex text-accent"
                   >
-                    <Icon className="size-5" />
+                    <Icon className="size-6" strokeWidth={1.5} />
                   </span>
 
                   <h2 className="font-display text-display-lg mt-6 text-fg">

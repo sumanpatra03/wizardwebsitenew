@@ -76,14 +76,9 @@ export function MegaMenu({ open, links, labelledBy, onNavigate }: MegaMenuProps)
                       {Icon ? (
                         <span
                           aria-hidden="true"
-                          className={cn(
-                            "mt-0.5 grid size-9 shrink-0 place-items-center rounded-md",
-                            "bg-accent-muted text-accent",
-                            "transition-transform duration-(--duration-fast)",
-                            "group-hover:scale-105 motion-reduce:group-hover:scale-100",
-                          )}
+                          className="inline-flex mt-0.5 shrink-0 text-accent"
                         >
-                          <Icon className="size-[1.05rem]" />
+                          <Icon className="size-5" strokeWidth={1.5} />
                         </span>
                       ) : null}
 
